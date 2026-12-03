@@ -1,0 +1,39 @@
+# Vox-Link Terminal
+
+A personal intro site styled as a green-phosphor cogitator terminal. It opens with an old CRT power-on: a dot of light, a beam across the screen, then the picture opening up out of the line.
+
+## Make it yours
+
+Open `content.js` and change the values: name, role, facts, bio, skills, projects, contacts, and the "thoughts for the day". When you're done, set `sample: false`. That removes the "sample record" notice from the boot log.
+
+To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`. It's tinted green automatically.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | Page structure |
+| `content.js` | **Your content.** The only file you need to edit. |
+| `style.css` | CRT look: phosphor glow, scanlines, vignette, beam |
+| `script.js` | Power-on/off animation, typing engine, commands |
+
+## Visitors can
+
+- Click the menu, or type commands: `help`, `dossier` (`about`), `augmetics` (`skills`), `archives` (`projects`), `vox` (`contact`), `thought`, `date`, `audio`, `clear`, `shutdown`.
+- Use Tab to complete a command and the Up/Down arrows to recall earlier ones.
+- Press Esc, or click, to skip the typing. Pressing any key during the intro skips it.
+- Link straight to a section: `yoursite/#archives`.
+- Type `shutdown` to switch the tube off (line, dot, black). Any key turns it back on.
+- Hidden commands: `praise`, `sudo`, `ls`, `whoami`, `hello`.
+
+The site respects "reduced motion": those visitors skip the animations and see the text instantly. Audio is off by default. The "Audio" button turns on synthesised key clicks and power sounds, and it needs no sound files.
+
+## Put it online (free)
+
+- **GitHub Pages:** push these files to a repo, then go to Settings → Pages → deploy from the `main` branch.
+- **Netlify / Cloudflare Pages:** drag the folder onto their "deploy" page.
+
+It's plain HTML, CSS and JS, with no build step. Open `index.html` locally to preview it.
+
+---
+Unofficial fan-styled site. Warhammer 40,000 and related terms belong to Games Workshop; this project isn't affiliated with or endorsed by them.

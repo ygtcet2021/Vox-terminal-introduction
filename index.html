@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Personnel dossier, served from a vox-link cogitator.">
+<title>Vox-Link Terminal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect x='-50' y='-50' width='100' height='100' rx='18' fill='%23021006'/%3E%3Ccircle r='27' fill='none' stroke='%234dff88' stroke-width='10' stroke-dasharray='9 5'/%3E%3Ccircle r='9' fill='%234dff88'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('boot');
+  setTimeout(function () { if (!window.__vox) document.documentElement.classList.remove('boot'); }, 5000);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="crt" id="crt">
+  <div class="screen">
+    <header class="top">
+      <span class="sigil sm" data-sigil></span>
+      <div class="ttl">
+        <span class="t1">+++ Vox-link cogitator // personnel archive +++</span>
+        <span class="t2" id="who">&nbsp;</span>
+      </div>
+      <div class="leds" aria-hidden="true"><span class="lbl">Link secure</span><i class="led"></i><i class="led a"></i><i class="led r"></i></div>
+    </header>
+
+    <aside class="side">
+      <span class="sigil big" data-sigil></span>
+      <nav class="menu" id="menu" aria-label="Sections">
+        <button type="button" data-cmd="dossier"><span class="k">&gt;</span>Dossier</button>
+        <button type="button" data-cmd="augmetics"><span class="k">&gt;</span>Augmetics</button>
+        <button type="button" data-cmd="archives"><span class="k">&gt;</span>Archives</button>
+        <button type="button" data-cmd="vox"><span class="k">&gt;</span>Vox-channel</button>
+        <button type="button" data-cmd="help"><span class="k">?</span>Rites</button>
+      </nav>
+      <section class="panel scope">
+        <h3>Vox carrier wave</h3>
+        <canvas id="wave" aria-hidden="true"></canvas>
+      </section>
+      <section class="panel status">
+        <h3>Cogitator status</h3>
+        <dl class="stat">
+          <dt>Machine spirit</dt><dd id="ms">Content</dd>
+          <dt>Noosphere</dt><dd>Linked</dd>
+          <dt>Uptime</dt><dd id="up">00:00:00</dd>
+          <dt>Sacred oils</dt><dd>87%</dd>
+        </dl>
+      </section>
+    </aside>
+
+    <main class="out" id="out" aria-live="polite" aria-busy="true"></main>
+
+    <form class="prompt" id="prompt" autocomplete="off">
+      <label for="cmd" id="ps">VOX://GUEST&gt;</label>
+      <input id="cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="type help">
+    </form>
+
+    <footer class="bot">
+      <span id="idate" title="Imperial date">0 000 000.M3</span>
+      <div class="tick" aria-hidden="true"><span id="tick"></span></div>
+      <button type="button" class="btn" id="snd" aria-pressed="false">Audio: off</button>
+    </footer>
+  </div>
+
+  <div class="fx roll"></div>
+  <div class="fx noise"></div>
+  <div class="fx scan"></div>
+  <div class="fx vign"></div>
+  <div class="flash" id="flash"></div>
+</div>
+
+<!-- the tube's beam: dot, line and halo used by the power-on / power-off animation -->
+<div class="pwr" id="pwr" aria-hidden="true" hidden><div class="halo"></div><div class="beam"></div><div class="dot"></div></div>
+<button class="wake" id="wake" type="button" hidden>Vox-link severed. Press any key or tap to restore.</button>
+
+<noscript><p class="nojs">This cogitator needs JavaScript to wake its machine spirit.</p></noscript>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
