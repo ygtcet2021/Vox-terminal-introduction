@@ -8,13 +8,13 @@
 window.VOX = {
   // While true, the boot log notes that the dossier is still incomplete.
   // Set to false once you've filled in your details.
-  incomplete: true,
+  incomplete: false,
 
   name: "Hakan Yiğit Çetinkaya",
   lang: "tr",                             // language of your name, so it capitalises as YİĞİT, not YIĞIT
   callsign: "ygtcet",                     // shown in the prompt: VOX://YGTCET>
-  role: "Function awaiting inscription",  // e.g. "Software Engineer"
-  epithet: "",                            // flavour line after your role, e.g. "Adept of the code-forges"
+  role: "Computer Science Student at VU Amsterdam",
+  epithet: "Novitiate of the code-forges",   // flavour line after your role; set to "" to hide it
 
   // Put a photo next to index.html and write its file name here, e.g. "me.jpg".
   // It is tinted green automatically. Leave "" to show the cog sigil instead.
@@ -22,13 +22,17 @@ window.VOX = {
 
   facts: [
     ["Designation", "Hakan Yiğit Çetinkaya"],
-    ["Function", "Awaiting inscription"],
-    ["Sector", "Awaiting inscription"],
+    ["Function", "Computer Science student"],
+    ["Sector", "VU Amsterdam"],
+    ["Fields of study", "Cybersecurity, AI safety"],
     ["Data-vault", "github.com/ygtcet2021"]
   ],
 
   // One string per paragraph, e.g. "I build web software that is fast and hard to break."
-  bio: [],
+  bio: [
+    "Currently studying Computer Science at VU Amsterdam and delving into the world of cybersecurity and AI safety: how systems are attacked, how they are defended, and how to keep increasingly capable AI trustworthy.",
+    "My daily machine runs Fedora Linux. When I'm not studying, I'm usually somewhere in the grim darkness of the 41st millennium, which is why this site greets you as a Warhammer 40,000 vox terminal."
+  ],
 
   // level is 0–100. Example:
   // { group: "Lingua-technis (languages)", items: [["TypeScript", 90], ["Python", 78]] },
@@ -38,11 +42,13 @@ window.VOX = {
   // { name: "Noosphere Relay", kind: "Real-time chat service", year: "2025", status: "Operational",
   //   text: "What it is and what you built.", link: "https://github.com/ygtcet2021/repo", linkText: "View source" },
   projects: [],
+  projectsNote: "Projects are in the works. Records will be inscribed here soon.",   // shown while the list is empty
 
   contactIntro: "Open a channel on any frequency below.",
   contacts: [
+    { label: "Astropathic relay (email)", value: "ygtcet2021@gmail.com", href: "mailto:ygtcet2021@gmail.com", copy: true },
+    { label: "Encrypted relay (Proton Mail)", value: "ygtcet03@pm.me", href: "mailto:ygtcet03@pm.me", copy: true },
     { label: "Data-vault (GitHub)", value: "github.com/ygtcet2021", href: "https://github.com/ygtcet2021" }
-    // { label: "Astropathic relay (email)", value: "you@example.com", href: "mailto:you@example.com", copy: true },
     // { label: "Guild register (LinkedIn)", value: "linkedin.com/in/you", href: "https://www.linkedin.com/in/you" }
   ],
   contactNote: "",

@@ -133,6 +133,7 @@ button{font:inherit;color:inherit}
   animation:nglitch 7s infinite}
 @keyframes nglitch{0%,91%,100%{transform:none}92%{transform:translateX(4px) skewX(-10deg)}93.5%{transform:translateX(-3px)}95%{transform:none}}
 .role{font-size:1.2em;text-transform:uppercase;margin-bottom:.8em}
+.role .dim{white-space:nowrap}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.12em 1.3em;margin:0}
 .facts dt{color:var(--gd);text-transform:uppercase}
 .facts dd{margin:0}
@@ -164,7 +165,7 @@ button{font:inherit;color:inherit}
 .card p{margin:.5em 0 .6em}
 
 /* vox-channel */
-.ct{display:grid;grid-template-columns:minmax(0,25ch) minmax(0,1fr);gap:.2em 1em;align-items:center;max-width:880px;padding:.4em 0;border-bottom:1px dashed var(--gl)}
+.ct{display:grid;grid-template-columns:minmax(0,30ch) minmax(0,1fr);gap:.2em 1em;align-items:center;max-width:880px;padding:.4em 0;border-bottom:1px dashed var(--gl)}
 .ct .l{color:var(--gd);text-transform:uppercase}
 .ct .v{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;overflow-wrap:anywhere}
 .cp{min-height:34px;padding:0 10px}

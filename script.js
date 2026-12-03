@@ -291,8 +291,8 @@
 
   async function archives() {
     const P = V.projects || [];
-    await emit(hd('Data-archives', P.length ? `${P.length} sanctioned record${P.length === 1 ? '' : 's'}` : 'Sealed'), { cls: 'hd' });
-    if (!P.length) await emit('++ No records inscribed yet. Awaiting inscription. ++', { tag: 'p', cls: 'dim' });
+    await emit(hd('Data-archives', P.length ? `${P.length} sanctioned record${P.length === 1 ? '' : 's'}` : 'In the forge'), { cls: 'hd' });
+    if (!P.length) await emit(`++&nbsp;${esc(V.projectsNote || 'No records inscribed yet. Awaiting inscription.')}&nbsp;++`, { tag: 'p', cls: 'dim' });
     const grid = await emit('', { cls: 'cards', type: false });
     for (const [i, p] of P.entries()) {
       const meta = [p.kind, p.year].filter(Boolean).map(esc).join(' // ');
