@@ -18,7 +18,7 @@ window.VOX = {
 
   // Put a photo next to index.html and write its file name here, e.g. "me.jpg".
   // It is tinted green automatically. Leave "" to show the cog sigil instead.
-  photo: "",
+  photo: "me.jpg",
 
   facts: [
     ["Designation", "Hakan Yiğit Çetinkaya"],

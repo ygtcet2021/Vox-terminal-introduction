@@ -6,7 +6,7 @@ A personal intro site styled as a green-phosphor cogitator terminal. It opens wi
 
 Open `content.js` and change the values: name, role, facts, bio, skills, projects, contacts, and the "thoughts for the day". Any list left empty shows an in-theme "awaiting inscription" placeholder. When you're done, set `incomplete: false`. That removes the "dossier incomplete" notice from the boot log.
 
-To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`. It's tinted green automatically.
+To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`. It's tinted green automatically. Portraits look best on a dark or plain background, since a bright wall turns into a bright green block.
 
 ## Files
 
