@@ -1,0 +1,8 @@
+# Files that stay in the repo but are not published on the website
+.git
+.github
+.wrangler
+node_modules
+.assetsignore
+wrangler.jsonc
+README.md

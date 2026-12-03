@@ -31,7 +31,8 @@ The site respects "reduced motion": those visitors skip the animations and see t
 ## Put it online (free)
 
 - **GitHub Pages:** push these files to a repo, then go to Settings → Pages → deploy from the `main` branch.
-- **Netlify / Cloudflare Pages:** drag the folder onto their "deploy" page.
+- **Cloudflare Workers:** in the dashboard go to Workers & Pages → Create → import this GitHub repo, leave the build command empty and deploy. `wrangler.jsonc` and `.assetsignore` are already set up; the project name in the dashboard must stay `vox-terminal-introduction` (or change `name` in `wrangler.jsonc` to match).
+- **Netlify:** drag the folder onto their "deploy" page.
 
 It's plain HTML, CSS and JS, with no build step. Open `index.html` locally to preview it.
 
