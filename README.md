@@ -4,7 +4,7 @@ A personal intro site styled as a green-phosphor cogitator terminal. It opens wi
 
 ## Make it yours
 
-Open `content.js` and change the values: name, role, facts, bio, skills, projects, contacts, and the "thoughts for the day". When you're done, set `sample: false`. That removes the "sample record" notice from the boot log.
+Open `content.js` and change the values: name, role, facts, bio, skills, projects, contacts, and the "thoughts for the day". Any list left empty shows an in-theme "awaiting inscription" placeholder. When you're done, set `incomplete: false`. That removes the "dossier incomplete" notice from the boot log.
 
 To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`. It's tinted green automatically.
 

@@ -19,7 +19,9 @@
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
   const NAME = V.name || 'Unnamed adept';
-  const PS = `VOX://${esc(String(V.callsign || NAME.split(/\s+/)[0] || 'guest').toUpperCase())}&gt;`;
+  const LANG = V.lang ? String(V.lang) : '';
+  const upper = t => { try { return LANG ? t.toLocaleUpperCase(LANG) : t.toUpperCase(); } catch (e) { return t.toUpperCase(); } };
+  const PS = `VOX://${esc(upper(String(V.callsign || NAME.split(/\s+/)[0] || 'guest')))}&gt;`;
   const THOUGHTS = V.thoughts && V.thoughts.length ? V.thoughts : ['Trust the machine spirit, but read its logs.'];
   const SIGIL = `<svg viewBox="-50 -50 100 100" aria-hidden="true"><g class="cog">${
     Array.from({ length: 12 }, (_, i) => `<rect fill="currentColor" x="-4.6" y="-47" width="9.2" height="13" rx="1.5" transform="rotate(${i * 30})"/>`).join('')
@@ -260,19 +262,19 @@
     await emit(hd('Personnel dossier', 'Clearance: vermillion'), { cls: 'hd' });
     const facts = (V.facts || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
     await emit(
-      `<div class="who"><h1 class="name" data-cps="34">${esc(NAME)}</h1>` +
+      `<div class="who"><h1 class="name" data-cps="34"${LANG ? ` lang="${esc(LANG)}"` : ''}>${esc(NAME)}</h1>` +
       `<div class="role">${esc(V.role || '')}${V.epithet ? ` <span class="dim">// ${esc(V.epithet)}</span>` : ''}</div>` +
       `${facts ? `<dl class="facts">${facts}</dl>` : ''}</div>${pict()}`,
       { cls: 'dos', cps: 420 });
-    if (V.bio && V.bio.length) {
-      await emit('&gt; Biographical transcript', { cls: 'sub' });
-      for (const p of V.bio) await emit(esc(p), { tag: 'p', cps: 700 });
-    }
+    await emit('&gt; Biographical transcript', { cls: 'sub' });
+    if (V.bio && V.bio.length) for (const p of V.bio) await emit(esc(p), { tag: 'p', cps: 700 });
+    else await emit('++ Transcript awaiting inscription ++', { tag: 'p', cls: 'dim' });
     await emit(navl(['augmetics', 'archives', 'vox']), { cls: 'nav' });
   }
 
   async function augmetics() {
     await emit(hd('Augmetics', 'Installed cognitive rites'), { cls: 'hd' });
+    if (!(V.skills && V.skills.length)) await emit('++ No augmetics on record. Awaiting inscription. ++', { tag: 'p', cls: 'dim' });
     for (const g of V.skills || []) {
       await emit(`-- ${esc(g.group)} --`, { cls: 'sub' });
       for (const [n, l] of g.items || []) {
@@ -289,7 +291,8 @@
 
   async function archives() {
     const P = V.projects || [];
-    await emit(hd('Data-archives', `${P.length} sanctioned record${P.length === 1 ? '' : 's'}`), { cls: 'hd' });
+    await emit(hd('Data-archives', P.length ? `${P.length} sanctioned record${P.length === 1 ? '' : 's'}` : 'Sealed'), { cls: 'hd' });
+    if (!P.length) await emit('++ No records inscribed yet. Awaiting inscription. ++', { tag: 'p', cls: 'dim' });
     const grid = await emit('', { cls: 'cards', type: false });
     for (const [i, p] of P.entries()) {
       const meta = [p.kind, p.year].filter(Boolean).map(esc).join(' // ');
@@ -305,6 +308,7 @@
   async function vox() {
     await emit(hd('Vox-channel', 'Open frequencies'), { cls: 'hd' });
     if (V.contactIntro) await emit(esc(V.contactIntro), { tag: 'p' });
+    if (!(V.contacts && V.contacts.length)) await emit('++ No frequencies inscribed ++', { tag: 'p', cls: 'dim' });
     for (const c of V.contacts || []) {
       const ext = /^https?:/i.test(c.href || '');
       const val = c.href
@@ -449,7 +453,7 @@
         await sleep(110 + Math.random() * 230);
       }
       await progress('Decrypting', 1100);
-      if (V.sample) await emit('++ Notice: sample record loaded. Inscribe your own in content.js ++', { cls: 'warn' });
+      if (V.incomplete || V.sample) await emit('++ Notice: dossier incomplete. Inscribe the rest in content.js ++', { cls: 'warn' });
       await emit('+++ Vox-link established. Praise the Omnissiah. +++', { cls: 'ok' });
       await sleep(950);
     }
@@ -614,6 +618,7 @@
   /* ---------- awaken ---------- */
   document.title = `${NAME} // Vox-link`;
   $('#who').textContent = NAME;
+  if (LANG) $('#who').lang = LANG;
   $('#ps').innerHTML = PS;
   document.querySelectorAll('[data-sigil]').forEach(el => { el.innerHTML = SIGIL; });
   syncSnd();
