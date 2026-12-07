@@ -1,0 +1,16 @@
+# Local Cloudflare tooling and caches
+.wrangler/
+node_modules/
+
+# Local secrets: never commit these
+.dev.vars*
+.env
+.env.*
+
+# Editor and system clutter
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
