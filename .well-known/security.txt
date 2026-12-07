@@ -1,0 +1,6 @@
+# How to report a security issue with this site (RFC 9116).
+# Expires must stay less than a year ahead: update it every year.
+Contact: mailto:ygtcet03@pm.me
+Contact: mailto:ygtcet2021@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en

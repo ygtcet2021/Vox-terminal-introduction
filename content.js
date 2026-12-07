@@ -41,7 +41,13 @@ window.VOX = {
   // Example:
   // { name: "Noosphere Relay", kind: "Real-time chat service", year: "2025", status: "Operational",
   //   text: "What it is and what you built.", link: "https://github.com/ygtcet2021/repo", linkText: "View source" },
-  projects: [],
+  projects: [
+    {
+      name: "Vox-Link Terminal", kind: "Personal website", year: "2026", status: "Operational",
+      text: "This site: a Warhammer 40,000 vox terminal with an old-CRT power-on, typed output and a working command line. Plain HTML, CSS and JavaScript on Cloudflare Workers, hardened with a strict Content Security Policy and security headers.",
+      link: "https://github.com/ygtcet2021/Vox-terminal-introduction", linkText: "View source"
+    }
+  ],
   projectsNote: "Projects are in the works. Records will be inscribed here soon.",   // shown while the list is empty
 
   contactIntro: "Open a channel on any frequency below.",

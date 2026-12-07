@@ -28,6 +28,14 @@ To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`.
 
 The site respects "reduced motion": those visitors skip the animations and see the text instantly. Audio is off by default. The "Audio" button turns on synthesised key clicks and power sounds, and it needs no sound files.
 
+## Security
+
+- **`_headers`** sets the site's security headers on Cloudflare: a strict Content Security Policy (scripts only from this site, no inline code, fonts only from Google Fonts), plus HSTS, `nosniff`, anti-framing, a referrer policy and a permissions policy. Check the result with [Mozilla's HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
+- **No inline scripts:** that's why the tiny pre-paint script lives in `boot.js` instead of inside `index.html`. Keep it that way, or the policy will block it.
+- **Adding something external** (another font, an analytics script, an embedded video): add its host to the matching directive in `_headers`, or the browser will block it.
+- **Custom domain later:** Cloudflare zone features that inject scripts (Rocket Loader, Email Address Obfuscation, automatic Web Analytics) will be blocked by the policy. Leave them off, or allow them in `_headers`.
+- **`.well-known/security.txt`** tells people how to report a security problem. Its `Expires` date must stay less than a year ahead, so update it every year.
+
 ## Put it online (free)
 
 - **GitHub Pages:** push these files to a repo, then go to Settings → Pages → deploy from the `main` branch.
