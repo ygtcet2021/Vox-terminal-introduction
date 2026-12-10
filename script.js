@@ -269,7 +269,7 @@
     await emit('&gt; Biographical transcript', { cls: 'sub' });
     if (V.bio && V.bio.length) for (const p of V.bio) await emit(esc(p), { tag: 'p', cps: 700 });
     else await emit('++ Transcript awaiting inscription ++', { tag: 'p', cls: 'dim' });
-    await emit(navl(['augmetics', 'archives', 'vox']), { cls: 'nav' });
+    await emit(navl(SITE_KEY ? ['augmetics', 'archives', 'transmit'] : ['augmetics', 'archives', 'vox']), { cls: 'nav' });
   }
 
   async function augmetics() {
@@ -307,6 +307,10 @@
 
   async function vox() {
     await emit(hd('Vox-channel', 'Open frequencies'), { cls: 'hd' });
+    if (SITE_KEY) {
+      await emit('<button type="button" class="btn cta" data-cmd="transmit">&gt;&gt; Transmit a message</button>' +
+        '<span class="dim">Straight from this terminal to the operator\'s inbox.</span>', { cls: 'nav' });
+    }
     if (V.contactIntro) await emit(esc(V.contactIntro), { tag: 'p' });
     if (!(V.contacts && V.contacts.length)) await emit('++ No frequencies inscribed ++', { tag: 'p', cls: 'dim' });
     for (const c of V.contacts || []) {
@@ -319,7 +323,6 @@
         { cls: 'ct', cps: 600 });
     }
     if (V.contactNote) await emit(esc(V.contactNote), { tag: 'p', cls: 'dim' });
-    if (SITE_KEY) await emit(`Or send a message from right here: enter ${txHere()}.`, { tag: 'p' });
     await emit('+++ End of transmission. The Omnissiah protects. +++', { cls: 'ok' });
   }
 
@@ -441,7 +444,6 @@
     unconfigured: 'The relay is not consecrated yet. Use the vox-channel addresses instead.',
     network: 'The vox-link dropped. Check your connection and try again.'
   };
-  const txHere = () => `<button type="button" class="c" data-cmd="transmit">transmit</button>`;
 
   async function transmit(prefill) {
     await emit(hd('Transmit', 'Direct vox to the operator'), { cls: 'hd' });
@@ -489,7 +491,7 @@
           body: JSON.stringify({ name, email, message, website: field('website').value, token })
         });
         res = await r.json().catch(() => ({}));
-        if (!r.ok && !res.error) res.error = 'relay';
+        if (!r.ok && !res.error) res.error = `http-${r.status}`;
       } catch (err) { res = { error: 'network' }; }
       if (res && res.ok) {
         sfx.ok(); mood('Pleased', 12000);
@@ -500,7 +502,8 @@
         return;
       }
       sfx.err();
-      say(TX_ERR[res && res.error] || 'The relay failed. Use the vox-channel addresses instead.', 'warn');
+      const code = (res && res.error) || 'unknown';
+      say(TX_ERR[code] || `The relay failed (code: ${code}). Use the vox-channel addresses instead.`, 'warn');
       token = '';
       try { window.turnstile.reset(wid); } catch (err) { /* no widget */ }
       btn.disabled = false;
@@ -518,7 +521,7 @@
     augmetics: { section: true, label: 'Augmetics', alias: ['skills', 'stack'], desc: 'Installed cognitive rites (skills)', run: augmetics },
     archives: { section: true, label: 'Archives', alias: ['projects', 'work'], desc: 'Records of sanctioned work (projects)', run: archives },
     vox: { section: true, label: 'Vox-channel', alias: ['contact', 'email'], desc: 'Open a channel to the operator', run: vox },
-    transmit: { alias: ['message', 'msg', 'write'], desc: 'Send a message straight to the operator', run: transmit },
+    transmit: { section: true, label: 'Transmit', alias: ['message', 'msg', 'write'], desc: 'Send a message straight to the operator', run: transmit },
     help: { label: 'Rites', alias: ['?', 'rites', 'commands'], desc: 'This litany of commands', run: help },
     thought: { alias: ['quote'], desc: 'Receive a thought for the day', run: thought },
     date: { alias: ['time'], desc: 'Current Imperial date', run: date },
@@ -565,7 +568,7 @@
       await clearScreen();
       await echo();
       setActive(k);
-      await c.run();
+      await c.run(rest.join(' '));
       return;
     }
     await echo();
@@ -779,6 +782,7 @@
   $('#who').textContent = NAME;
   if (LANG) $('#who').lang = LANG;
   $('#ps').innerHTML = PS;
+  if (!SITE_KEY) { const b = $('#menu [data-cmd="transmit"]'); if (b) b.remove(); }
   document.querySelectorAll('[data-sigil]').forEach(el => { el.innerHTML = SIGIL; });
   syncSnd();
   clock();

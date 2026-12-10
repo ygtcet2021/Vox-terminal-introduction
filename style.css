@@ -169,6 +169,9 @@ button{font:inherit;color:inherit}
 .ct .l{color:var(--gd);text-transform:uppercase}
 .ct .v{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;overflow-wrap:anywhere}
 .cp{min-height:34px;padding:0 10px}
+.btn.cta{min-height:46px;padding:4px 16px;font-size:1.15em;background:var(--g);color:var(--ink);text-shadow:none;border-color:var(--g);
+  box-shadow:0 0 6px rgba(77,255,136,.7),0 0 22px rgba(77,255,136,.35)}
+.btn.cta:hover,.btn.cta:focus-visible{background:transparent;color:var(--g);text-shadow:var(--glow)}
 
 /* transmit: the contact form */
 .tx{position:relative;display:grid;gap:.75em;max-width:640px;margin:.4em 0 1em}

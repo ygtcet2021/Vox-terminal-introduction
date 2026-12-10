@@ -27,7 +27,7 @@ To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`.
 - Type `shutdown` to switch the tube off (line, dot, black). Any key turns it back on.
 - Hidden commands: `praise`, `sudo`, `ls`, `whoami`, `hello`.
 - Try to breach the sealed data-vault: type `vault` to begin, and `submit` to offer a key.
-- Send you a message with `transmit` (also offered on the Vox-channel page).
+- Send you a message with `transmit`: it's in the menu, on the Vox-channel page, and has its own link, `yoursite/#transmit`.
 
 The site respects "reduced motion": those visitors skip the animations and see the text instantly. Audio is off by default. The "Audio" button turns on synthesised key clicks and power sounds, and it needs no sound files.
 
