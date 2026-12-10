@@ -46,6 +46,11 @@ window.VOX = {
       name: "Vox-Link Terminal", kind: "Personal website", year: "2026", status: "Operational",
       text: "This site: a Warhammer 40,000 vox terminal with an old-CRT power-on, typed output and a working command line. Plain HTML, CSS and JavaScript on Cloudflare Workers, hardened with a strict Content Security Policy and security headers.",
       link: "https://github.com/ygtcet2021/Vox-terminal-introduction", linkText: "View source"
+    },
+    {
+      name: "Bandit Wargame", kind: "Linux security training (OverTheWire)", year: "2026", status: "In progress: Level 11",
+      text: "Working through OverTheWire's Bandit wargame, where every level hides the password to the next one on a Linux server. So far it has covered navigating the shell, finding files by their properties, searching and filtering text, and decoding data. Solutions stay private, as OverTheWire asks players not to publish spoilers.",
+      link: "https://overthewire.org/wargames/bandit/", linkText: "About the wargame"
     }
   ],
   projectsNote: "Projects are in the works. Records will be inscribed here soon.",   // shown while the list is empty
