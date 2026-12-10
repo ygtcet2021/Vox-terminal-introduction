@@ -78,7 +78,7 @@ window.VOX = {
   contactNote: "",
   // Contact form (the `transmit` command). This Turnstile site key is public by design;
   // the matching secret key lives only in Cloudflare. Leave empty to switch the form off.
-  turnstileSiteKey: "",
+  turnstileSiteKey: "0x4AAAAAAGojn-dM26_Cqhd5",
 
   // Scrolls along the bottom bar and answers the `thought` command.
   thoughts: [
