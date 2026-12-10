@@ -36,7 +36,20 @@ window.VOX = {
 
   // level is 0–100. Example:
   // { group: "Lingua-technis (languages)", items: [["TypeScript", 90], ["Python", 78]] },
-  skills: [],
+  skills: [
+    { group: "Rites of the shell (Linux command line)", items: [
+      ["Shell navigation", 65],    // ls, cd, cat, hidden and oddly named files
+      ["Finding files", 55],       // find by size, owner and group
+      ["Text search", 55],         // grep
+      ["Pipes & redirects", 45],   // |, sort, uniq, strings, 2>/dev/null
+      ["Decoding data", 35],       // base64
+      ["SSH", 40]
+    ] },
+    { group: "Machines and tools", items: [
+      ["Fedora Linux", 50],
+      ["Git & GitHub", 30]
+    ] }
+  ],
 
   // Example:
   // { name: "Noosphere Relay", kind: "Real-time chat service", year: "2025", status: "Operational",
