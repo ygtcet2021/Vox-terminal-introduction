@@ -9,3 +9,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+
+# The sealed vault door carries an extra message.
+/vault/*
+  X-Vox-Cipher: Sentzrag VVV bs VI: 4yj4lf_ -- Abj fcrnx gb gur pbtvgngbe: hafrny ovaunevp
+  X-Vox-Hint: The Caesar of old Terra was fond of the number thirteen.

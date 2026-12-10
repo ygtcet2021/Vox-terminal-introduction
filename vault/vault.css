@@ -1,0 +1,21 @@
+/* The sealed vault door: a lone CRT page in the same phosphor green as the terminal. */
+:root{--g:#4dff88;--gd:#2a9a52;--red:#ff5a4d;--glow:0 0 2px rgba(77,255,136,.9),0 0 10px rgba(77,255,136,.45)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:grid;place-items:center;padding:2rem;
+  background:#010a04 radial-gradient(ellipse at center,#06200f 0%,#010a04 70%);
+  color:var(--g);font:clamp(20px,2.6vw,28px)/1.45 VT323,ui-monospace,monospace;text-shadow:var(--glow)
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)
+}
+main{max-width:34em;padding:1.6em 2em;border:1px solid var(--gd);box-shadow:0 0 24px rgba(77,255,136,.12) inset;text-align:center}
+.tag{color:var(--gd);letter-spacing:.12em;margin:0}
+h1{margin:.2em 0 .5em;font-weight:400;font-size:2.4em;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--red);text-shadow:0 0 3px rgba(255,90,77,.9),0 0 14px rgba(255,90,77,.45)}
+p{margin:.5em 0}
+em{font-style:normal;text-decoration:underline dotted}
+a{color:var(--g)}
+a:focus-visible{outline:1px dashed var(--g);outline-offset:3px}

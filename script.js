@@ -354,6 +354,61 @@
     sfx.set(!sfx.on); syncSnd();
     await emit(`Vox audio ${sfx.on ? 'engaged' : 'silenced'}.`);
   }
+  /* ---------- the sealed vault: a small hidden puzzle ----------
+     Only hashes are stored here, so reading this file does not give the answers away.
+     FLAG_HASH: SHA-256 of the whole key.
+     WORD_HASH: SHA-256 of "vox-unseal:" + the unseal word (lowercase).
+     FRAG:      the last fragment, XORed with SHA-256 of "vox-fragment:" + the word. */
+  const VAULT = {
+    FLAG_HASH: '3081cb4e60fed60f978a37ace1c36af7d28569a20f3920fd09e765f825221e30',
+    WORD_HASH: 'd4c5dbedfd940800be5390575c9036878383f771bc0b338f2b591d199a3897ad',
+    FRAG: 'a4a1c3ce3d7322f6'
+  };
+  const hasCrypto = () => !!(window.crypto && crypto.subtle && window.TextEncoder);
+  const sha256 = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+  const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  const breached = () => { try { return localStorage.getItem('vox-vault') === '1'; } catch (e) { return false; } };
+  const noCrypto = () => emit('++ This cogitator lacks the cryptographic rites. Open the site over https. ++', { cls: 'warn' });
+  const rejected = async msg => { sfx.err(); mood('Agitated', 6000); await emit(`++ ${msg} ++`, { cls: 'warn' }); };
+
+  async function vault() {
+    await emit(hd('Sealed data-vault', breached() ? 'Status: breached' : 'Status: sealed'), { cls: 'hd' });
+    await emit('A data-vault lies hidden in this cogitator. Its key was broken into four fragments and scattered across the machine.', { tag: 'p' });
+    await emit('Begin where every adept begins: read the source.', { tag: 'p' });
+    await emit('When the key is whole, offer it here: <span class="cmdtxt">submit VOX{...}</span>', { tag: 'p', cls: 'dim' });
+  }
+  async function unseal(a) {
+    const w = String(a || '').trim().toLowerCase();
+    if (!w) { await rejected('Unseal what? The vault demands a word.'); return; }
+    if (!hasCrypto()) { await noCrypto(); return; }
+    if (hex(await sha256('vox-unseal:' + w)) !== VAULT.WORD_HASH) { await rejected('The word is wrong. The seal holds.'); return; }
+    const k = await sha256('vox-fragment:' + w);
+    const frag = String.fromCharCode(...VAULT.FRAG.match(/../g).map((h, i) => parseInt(h, 16) ^ k[i]));
+    sfx.ok(); mood('Intrigued', 10000);
+    await emit('The seal shudders. A last fragment surfaces from the noise:', { tag: 'p' });
+    await emit(`Fragment IV of IV: <span class="cmdtxt">${esc(frag)}</span>`, { cls: 'ok' });
+    await emit('Join all four in order and <span class="cmdtxt">submit</span> the whole key.', { tag: 'p', cls: 'dim' });
+  }
+  async function submit(a) {
+    const key = String(a || '').trim().replace(/^vox\{/i, 'VOX{');
+    if (!key) {
+      await emit('Submit what? Usage: <span class="cmdtxt">submit VOX{...}</span>. Enter <button type="button" class="c" data-cmd="vault">vault</button> to learn more.', { cls: 'warn' });
+      return;
+    }
+    if (!hasCrypto()) { await noCrypto(); return; }
+    if (hex(await sha256(key)) !== VAULT.FLAG_HASH) { await rejected('Key rejected. The vault remains sealed.'); return; }
+    try { localStorage.setItem('vox-vault', '1'); } catch (e) { /* storage unavailable */ }
+    sfx.ok(); mood('Exultant', 30000);
+    if (!RM) {
+      document.querySelectorAll('.led').forEach(l => l.animate([{ transform: 'scale(1.8)' }, { transform: 'scale(1)' }], { duration: 400, iterations: 5 }));
+      crt.animate([{ filter: 'none' }, { filter: 'brightness(1.6) saturate(1.4)' }, { filter: 'none' }], { duration: 700 });
+    }
+    await emit(hd('Vault breached', 'Key accepted'), { cls: 'hd' });
+    await emit('The machine spirit yields. Few adepts read this far into the cogitator. Well done.', { tag: 'p' });
+    await emit('Tell the operator you made it through: open the vox-channel and send word.', { tag: 'p' });
+    await emit(navl(['vox']), { cls: 'nav' });
+  }
+
   async function unknown(w) {
     sfx.err(); mood('Agitated', 6000);
     await emit(`++ Unrecognised rite "${esc(w)}". The machine spirit is displeased. Enter <button type="button" class="c" data-cmd="help">help</button> for the litany. ++`, { cls: 'warn' });
@@ -368,6 +423,9 @@
     thought: { alias: ['quote'], desc: 'Receive a thought for the day', run: thought },
     date: { alias: ['time'], desc: 'Current Imperial date', run: date },
     audio: { alias: ['sound'], desc: 'Engage or silence vox audio', run: audio },
+    vault: { alias: ['ctf', 'puzzle'], desc: 'A sealed data-vault. Can you breach it?', run: vault },
+    submit: { alias: ['key'], desc: 'Offer a key to the sealed vault', run: submit },
+    unseal: { hidden: true, run: unseal },
     clear: { alias: ['cls', 'purge'], desc: 'Purge the screen', run: async () => { out.innerHTML = ''; } },
     shutdown: { alias: ['exit', 'logout', 'off'], desc: 'Sever the vox-link', run: () => powerOff() },
     praise: { hidden: true, alias: ['omnissiah', 'pray'], run: praise },
@@ -627,5 +685,9 @@
   nextThought();
   tick.addEventListener('animationiteration', nextThought);
   if (!RM) requestAnimationFrame(drawWave);
+  try {
+    console.log('%c+++ Curious, adept? +++%c\nA sealed data-vault lies hidden in this cogitator. Enter "vault" in the terminal to begin.',
+      'color:#4dff88;background:#021006;font:bold 15px monospace;padding:2px 6px', 'color:inherit');
+  } catch (e) { /* no console */ }
   powerOn(false);
 })();

@@ -25,8 +25,15 @@ To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`.
 - Link straight to a section: `yoursite/#archives`.
 - Type `shutdown` to switch the tube off (line, dot, black). Any key turns it back on.
 - Hidden commands: `praise`, `sudo`, `ls`, `whoami`, `hello`.
+- Try to breach the sealed data-vault: type `vault` to begin, and `submit` to offer a key.
 
 The site respects "reduced motion": those visitors skip the animations and see the text instantly. Audio is off by default. The "Audio" button turns on synthesised key clicks and power sounds, and it needs no sound files.
+
+## The vault puzzle
+
+The site hides a small capture-the-flag puzzle. Its clues are spread across several of the site's files, and the solution is deliberately not written down here.
+
+`script.js` stores only SHA-256 hashes of the answers, so reading the code does not give them away. If you change the key or a clue, recompute the values in `VAULT` in `script.js` (the comment above it explains each one) and update the matching clues.
 
 ## Security
 

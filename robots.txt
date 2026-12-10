@@ -1,0 +1,6 @@
+# +++ Crawler-servitors: the halls below are forbidden to you. +++
+User-agent: *
+Disallow: /vault/
+
+# Adept, if you are reading this, the vault has a message for you:
+# RnJhZ21lbnQgSUkgb2YgSVY6IF9zcDFyMXRfIC0tIFRoZSB2YXVsdCBkb29yIHNheXMgbGl0dGxlIG9uIGl0cyBwYWdlLiBJdHMgdHJ1ZSBtZXNzYWdlIHRyYXZlbHMgd2l0aCB0aGUgcGFnZSwgbm90IG9uIGl0Lg==
