@@ -5,5 +5,12 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./"
-  }
+  },
+  // The site's own domain. Cloudflare creates the DNS records and HTTPS certificates.
+  "routes": [
+    { "pattern": "hakancetinkaya.dev", "custom_domain": true },
+    { "pattern": "www.hakancetinkaya.dev", "custom_domain": true }
+  ],
+  // Keep the old workers.dev address working too.
+  "workers_dev": true
 }
