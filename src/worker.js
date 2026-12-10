@@ -10,6 +10,8 @@
    6. The email binding itself can only deliver to the two verified addresses in wrangler.jsonc. */
 import { EmailMessage } from 'cloudflare:email';
 
+// The one public address. The old workers.dev address and www. redirect here.
+const HOME = 'hakancetinkaya.dev';
 const SENDER = 'vox@hakancetinkaya.dev';
 const SENDER_NAME = 'Vox-Link Terminal';
 const RECIPIENTS = ['ygtcet2021@gmail.com', 'ygtcet03@pm.me'];
@@ -20,6 +22,9 @@ const TEST_SECRET = '1x0000000000000000000000000000000AA';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === `www.${HOME}` || url.hostname.endsWith('.workers.dev')) {
+      return Response.redirect(`https://${HOME}${url.pathname}${url.search}`, 301);
+    }
     if (url.pathname === '/api/transmit') {
       try {
         return await transmit(request, env, url);

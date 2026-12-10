@@ -7,15 +7,19 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Every request passes through the Worker first, so old addresses can redirect to the real one.
+    "run_worker_first": true
   },
   // The site's own domain. Cloudflare creates the DNS records and HTTPS certificates.
   "routes": [
     { "pattern": "hakancetinkaya.dev", "custom_domain": true },
     { "pattern": "www.hakancetinkaya.dev", "custom_domain": true }
   ],
-  // Keep the old workers.dev address working too.
+  // Keep the old workers.dev address alive, so old links redirect instead of breaking.
   "workers_dev": true,
+  // No per-version preview addresses: old versions of the site stay unreachable.
+  "preview_urls": false,
   // Email can only ever be delivered to these two verified addresses.
   "send_email": [
     { "name": "MAIL", "allowed_destination_addresses": ["ygtcet2021@gmail.com", "ygtcet03@pm.me"] }

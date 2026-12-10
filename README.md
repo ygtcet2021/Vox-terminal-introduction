@@ -16,6 +16,7 @@ To add a portrait, put the image next to `index.html` and set `photo: "me.jpg"`.
 | `content.js` | **Your content.** The only file you need to edit. |
 | `style.css` | CRT look: phosphor glow, scanlines, vignette, beam |
 | `script.js` | Power-on/off animation, typing engine, commands |
+| `og.jpg` | The picture shown when the link is shared (WhatsApp, LinkedIn, Discord). The matching tags are at the top of `index.html`. |
 | `src/worker.js` | The contact form's server side: checks each message and emails it (never published as a file) |
 
 ## Visitors can
