@@ -319,6 +319,7 @@
         { cls: 'ct', cps: 600 });
     }
     if (V.contactNote) await emit(esc(V.contactNote), { tag: 'p', cls: 'dim' });
+    if (SITE_KEY) await emit(`Or send a message from right here: enter ${txHere()}.`, { tag: 'p' });
     await emit('+++ End of transmission. The Omnissiah protects. +++', { cls: 'ok' });
   }
 
@@ -405,8 +406,106 @@
     }
     await emit(hd('Vault breached', 'Key accepted'), { cls: 'hd' });
     await emit('The machine spirit yields. Few adepts read this far into the cogitator. Well done.', { tag: 'p' });
-    await emit('Tell the operator you made it through: open the vox-channel and send word.', { tag: 'p' });
-    await emit(navl(['vox']), { cls: 'nav' });
+    if (SITE_KEY) {
+      await emit('Tell the operator you made it through:', { tag: 'p' });
+      await emit('<button type="button" class="btn" data-cmd="transmit I breached the vault.">Transmit</button>', { cls: 'nav' });
+    } else {
+      await emit('Tell the operator you made it through: open the vox-channel and send word.', { tag: 'p' });
+      await emit(navl(['vox']), { cls: 'nav' });
+    }
+  }
+
+  /* ---------- transmit: the contact form ----------
+     Posts to /api/transmit (src/worker.js), which checks everything again and emails the operator.
+     The Turnstile script is only fetched when someone opens the form. */
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const SITE_KEY = LOCAL ? '1x00000000000000000000AA' : String(V.turnstileSiteKey || ''); // local: Cloudflare's test key
+  let tsLoad = null;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!tsLoad) {
+      tsLoad = new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.onload = () => (window.turnstile ? res(window.turnstile) : rej(new Error('turnstile')));
+        s.onerror = () => { tsLoad = null; rej(new Error('turnstile')); };
+        document.head.appendChild(s);
+      });
+    }
+    return tsLoad;
+  }
+  const TX_ERR = {
+    rate: 'Too many transmissions. Wait a minute, then try again.',
+    invalid: 'Enter a name, a valid email address and a message.',
+    challenge: 'The machine-spirit check failed. Complete it again, then resend.',
+    unconfigured: 'The relay is not consecrated yet. Use the vox-channel addresses instead.',
+    network: 'The vox-link dropped. Check your connection and try again.'
+  };
+  const txHere = () => `<button type="button" class="c" data-cmd="transmit">transmit</button>`;
+
+  async function transmit(prefill) {
+    await emit(hd('Transmit', 'Direct vox to the operator'), { cls: 'hd' });
+    if (!SITE_KEY) {
+      await emit('++ The relay is not consecrated yet. Use the <button type="button" class="c" data-cmd="vox">vox-channel</button> addresses for now. ++', { cls: 'warn' });
+      return;
+    }
+    await emit('Your words go straight to the operator\'s inbox. Leave a return frequency (your email) so a reply can find you.', { tag: 'p' });
+    const f = await emit(
+      '<label><span>Designation (name)</span><input name="name" maxlength="80" autocomplete="name" required></label>' +
+      '<label><span>Return frequency (email)</span><input name="email" type="email" maxlength="254" autocomplete="email" required></label>' +
+      '<label><span>Message</span><textarea name="message" maxlength="2000" rows="5" required></textarea></label>' +
+      '<label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<div class="ts"></div>' +
+      '<div class="row"><button type="submit" class="btn">Transmit</button><span class="st" role="status"></span></div>',
+      { tag: 'form', cls: 'tx', cps: 900 });
+    f.noValidate = true;
+    const field = n => f.elements.namedItem(n);
+    const st = f.querySelector('.st'), btn = f.querySelector('[type=submit]');
+    const say = (t, cls) => { st.textContent = t; st.className = `st ${cls || ''}`; };
+    if (prefill) field('message').value = prefill;
+    let token = '', wid = null;
+    try {
+      const ts = await loadTurnstile();
+      wid = ts.render(f.querySelector('.ts'), {
+        sitekey: SITE_KEY, action: 'transmit', theme: 'dark', size: 'flexible',
+        callback: t => { token = t; },
+        'expired-callback': () => { token = ''; },
+        'error-callback': () => { token = ''; say('The machine-spirit check could not load. Reload the page, or use the vox-channel.', 'warn'); }
+      });
+    } catch (e) {
+      say('The machine-spirit check could not load. Use the vox-channel addresses instead.', 'warn');
+    }
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      const name = field('name').value.trim(), email = field('email').value.trim(), message = field('message').value.trim();
+      if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { sfx.err(); say(TX_ERR.invalid, 'warn'); return; }
+      if (!token) { say('Complete the machine-spirit check first.', 'warn'); return; }
+      btn.disabled = true; say('Transmitting...');
+      let res;
+      try {
+        const r = await fetch('/api/transmit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message, website: field('website').value, token })
+        });
+        res = await r.json().catch(() => ({}));
+        if (!r.ok && !res.error) res.error = 'relay';
+      } catch (err) { res = { error: 'network' }; }
+      if (res && res.ok) {
+        sfx.ok(); mood('Pleased', 12000);
+        f.querySelectorAll('input,textarea,button').forEach(x => { x.disabled = true; });
+        try { window.turnstile.remove(wid); } catch (err) { /* already gone */ }
+        say('Sent.', 'ok');
+        enqueue(() => emit('+++ Transmission received. The operator will answer on your return frequency. +++', { cls: 'ok' }));
+        return;
+      }
+      sfx.err();
+      say(TX_ERR[res && res.error] || 'The relay failed. Use the vox-channel addresses instead.', 'warn');
+      token = '';
+      try { window.turnstile.reset(wid); } catch (err) { /* no widget */ }
+      btn.disabled = false;
+    });
+    if (FINE) field('name').focus({ preventScroll: true });
   }
 
   async function unknown(w) {
@@ -419,6 +518,7 @@
     augmetics: { section: true, label: 'Augmetics', alias: ['skills', 'stack'], desc: 'Installed cognitive rites (skills)', run: augmetics },
     archives: { section: true, label: 'Archives', alias: ['projects', 'work'], desc: 'Records of sanctioned work (projects)', run: archives },
     vox: { section: true, label: 'Vox-channel', alias: ['contact', 'email'], desc: 'Open a channel to the operator', run: vox },
+    transmit: { alias: ['message', 'msg', 'write'], desc: 'Send a message straight to the operator', run: transmit },
     help: { label: 'Rites', alias: ['?', 'rites', 'commands'], desc: 'This litany of commands', run: help },
     thought: { alias: ['quote'], desc: 'Receive a thought for the day', run: thought },
     date: { alias: ['time'], desc: 'Current Imperial date', run: date },
@@ -643,6 +743,7 @@
     if (state === 'off') { if (!['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) { e.preventDefault(); powerOn(true); } return; }
     if (state !== 'on') return;
     if (e.key === 'Escape') { skip(); return; }
+    if (e.target !== input && e.target.closest && e.target.closest('input,textarea,select')) return;
     const printable = e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
     if (e.target === input) { if (printable && busy) skip(); return; }
     if (printable && e.key !== ' ') { if (busy) skip(); input.focus({ preventScroll: true }); }
@@ -662,7 +763,7 @@
   });
 
   out.addEventListener('click', e => {
-    if (e.target.closest('a,button')) return;
+    if (e.target.closest('a,button,input,textarea,label,.tx')) return;
     if (busy) { skip(); return; }
     if (FINE && !String(window.getSelection())) input.focus({ preventScroll: true });
   });

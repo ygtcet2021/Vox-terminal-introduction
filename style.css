@@ -170,6 +170,19 @@ button{font:inherit;color:inherit}
 .ct .v{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;overflow-wrap:anywhere}
 .cp{min-height:34px;padding:0 10px}
 
+/* transmit: the contact form */
+.tx{position:relative;display:grid;gap:.75em;max-width:640px;margin:.4em 0 1em}
+.tx label{display:grid;gap:.2em}
+.tx label span{color:var(--gd);text-transform:uppercase}
+.tx input,.tx textarea{width:100%;padding:.3em .55em;font:inherit;font-size:max(16px,1em);color:var(--g);text-shadow:inherit;caret-color:var(--g);
+  background:rgba(77,255,136,.045);border:1px solid var(--gl);border-radius:0;resize:vertical}
+.tx textarea{min-height:5.5em}
+.tx input:focus,.tx textarea:focus{outline:1px dashed var(--g);outline-offset:2px;border-color:var(--g)}
+.tx :disabled{opacity:.55;cursor:default}
+.tx .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.tx .ts{min-height:65px}
+.tx .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1em}
+
 /* help */
 .hl{display:grid;grid-template-columns:11ch 17ch minmax(0,1fr);gap:1em;max-width:900px}
 .hl .c{justify-self:start;text-align:left}

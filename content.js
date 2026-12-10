@@ -76,6 +76,9 @@ window.VOX = {
     // { label: "Guild register (LinkedIn)", value: "linkedin.com/in/you", href: "https://www.linkedin.com/in/you" }
   ],
   contactNote: "",
+  // Contact form (the `transmit` command). This Turnstile site key is public by design;
+  // the matching secret key lives only in Cloudflare. Leave empty to switch the form off.
+  turnstileSiteKey: "",
 
   // Scrolls along the bottom bar and answers the `thought` command.
   thoughts: [

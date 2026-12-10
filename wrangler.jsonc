@@ -1,10 +1,13 @@
-// Cloudflare Workers config: serves this folder as a static website.
+// Cloudflare Workers config: serves this folder as a static website,
+// plus a small Worker (src/worker.js) that relays contact messages by email.
 // "name" must match the project name in the Cloudflare dashboard.
 {
   "name": "vox-terminal-introduction",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS"
   },
   // The site's own domain. Cloudflare creates the DNS records and HTTPS certificates.
   "routes": [
@@ -12,5 +15,16 @@
     { "pattern": "www.hakancetinkaya.dev", "custom_domain": true }
   ],
   // Keep the old workers.dev address working too.
-  "workers_dev": true
+  "workers_dev": true,
+  // Email can only ever be delivered to these two verified addresses.
+  "send_email": [
+    { "name": "MAIL", "allowed_destination_addresses": ["ygtcet2021@gmail.com", "ygtcet03@pm.me"] }
+  ],
+  // At most 3 messages per minute from each visitor.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+  ],
+  // Error logs in the dashboard (message contents are never logged).
+  "observability": { "enabled": true }
+  // Secret, set in the dashboard and never committed: TURNSTILE_SECRET
 }

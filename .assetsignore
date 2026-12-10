@@ -7,3 +7,5 @@ node_modules
 .gitignore
 wrangler.jsonc
 README.md
+src
+.dev.vars*
